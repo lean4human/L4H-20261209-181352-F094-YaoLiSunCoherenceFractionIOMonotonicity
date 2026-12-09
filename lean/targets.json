@@ -24,6 +24,30 @@
           "value": "该问题检验确定性的自由操作能否提高输入态与最大相干态的最大重叠。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes dimension zero and completeness excludes zero Kraus count at positive dimension. A positive branch of zero trace is already zero, and dimension one is included.",
+        "correspondence": {
+          "conclusion": "The registered proposition asserts C_F(Phi(rho)) <= C_F(rho) for the full channel. Its negation is witnessed by a strict increase.",
+          "correspondence": "Rescaling a maximally coherent vector by sqrt(d) identifies the two optimization domains. Diagonal basis projections and linearity give equivalence between the statewise and all-diagonal branch tests.",
+          "definitions": "Section II, Eq. (3) and the following Kraus condition fix the computational basis and branchwise IO, and Eq. (6) gives the maximum overlap over all maximally coherent unit vectors.",
+          "hypotheses": "Use an arbitrary density matrix in each positive finite dimension and an IO with a complete finite Kraus representation acting on the same space.",
+          "reviewer": "site-review-_pgsZsMUit_LHBkYTamIvfe0QgA9ST-039zrtBB49S0",
+          "scope": "This covers the first conjecture of Section V. The next question about channel-class distance and the quantitative robustness gap concern separate quantities.",
+          "source_statement": "Section V, p. 6, first conjecture in arXiv:1906.09789v1 asks whether coherence fraction can fail to be monotone under general incoherent operations."
+        },
+        "dependencies": "The frozen file imports Mathlib for matrix algebra, positivity, real order and suprema. The fixed TrureTuring import belongs only to the solution.",
+        "domains": "The same Fin d indexes a complex input density matrix and every Kraus matrix, and Fin m indexes the branch family. The objective and final comparison take values in the reals.",
+        "evidence": {
+          "audit_sha256": "2cfb759c246aa993834ad60779f8ed0a9fd6477b67eb333f55243062d64d146d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd4d77e276b04fedddb3be2704d139a97a48136988b737d2758c218da26b19c3"
+        },
+        "nonvacuity": "A computational-basis projection and the identity channel satisfy the input hypotheses at every positive dimension. The phase domain contains the all-ones vector.",
+        "preparer": "site-publication-11a865ea8450aeada6eb3b0d762fec8b644026ff",
+        "reviewer": "site-review-_pgsZsMUit_LHBkYTamIvfe0QgA9ST-039zrtBB49S0",
+        "source_sha256": "fb28a8a57fd72f895097e06723b71fea224f5cc48cf27870a538a4ffdf97ad9b",
+        "target_digest": "811c2f87f8d27d7ae7c701700c532f9828c0c0dba56435acefed701e6fdb9c5f"
+      },
       "source": {
         "authors": [
           "Yao Yao",
@@ -36,7 +60,7 @@
         "revision": "11a865ea8450aeada6eb3b0d762fec8b644026ff",
         "sha256": "fb28a8a57fd72f895097e06723b71fea224f5cc48cf27870a538a4ffdf97ad9b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "811c2f87f8d27d7ae7c701700c532f9828c0c0dba56435acefed701e6fdb9c5f"
     }
   }

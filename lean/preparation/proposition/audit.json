@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The only matrix on the empty index type has trace zero, so the antecedent excludes dimension zero.",
+      "clause": "density-and-dimension",
+      "conclusion": "Every density matrix in every positive finite dimension is eligible for testing the output against the input.",
+      "definitions": "IsDensity consists exactly of positive semidefiniteness and trace one. These are the density-operator conditions in Section II.",
+      "dependencies": "Matrix positive semidefiniteness and matrix trace are provided by Mathlib over complex matrices.",
+      "hypotheses": "The positivity and unit trace apply to the input. The channel assumptions force positivity and unit trace for the output as well.",
+      "nonvacuity": "For each positive dimension, a computational-basis rank-one projection gives a density matrix.",
+      "quantifiers": "The theorem quantifies over every natural dimension and every complex square matrix indexed by Fin d, subject to IsDensity.",
+      "scope_and_credit": "This is the density-operator domain from Section II and Eq. (3) of Yao, Li, and Sun, with the fixed computational basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-ones phase vector is valid at dimension one. The density assumption removes the dimension-zero normalization case.",
+      "clause": "coherence-fraction",
+      "conclusion": "The continuous real objective on a nonempty compact torus attains a maximum. Its real supremum therefore equals the maximum in Eq. (6).",
+      "definitions": "Writing phi = z divided by sqrt(d) identifies these vectors with all maximally coherent unit vectors from Eq. (6). The normalized overlap is the real quadratic form in z divided by d.",
+      "dependencies": "Mathlib provides complex conjugation, matrix-vector multiplication, the dot product, real part and real supremum used by the Lean definition.",
+      "hypotheses": "For every admissible state the matrix is Hermitian, so the overlap is real. The positive dimension makes the normalization well-defined.",
+      "nonvacuity": "The phase domain contains the all-ones vector and is compact as a finite product of unit circles.",
+      "quantifiers": "The optimization covers every phase vector z with a unit-modulus coordinate at each index j in Fin d.",
+      "scope_and_credit": "Equation (6) and its maximally coherent states are the original definition. The phase-vector normalization expresses that same overlap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d greater than zero an empty Kraus family has completeness sum zero, which cannot be the identity on that space.",
+      "clause": "kraus-completeness",
+      "conclusion": "Each summand is a completely positive map and completeness makes their sum trace preserving. Summing the branches gives the deterministic channel in the inequality.",
+      "definitions": "The sum of the adjoint-times-operator terms is the identity matrix. The associated channel sends a matrix to the sum of its Kraus sandwiches.",
+      "dependencies": "Mathlib provides conjugate transpose, finite sums and the matrix identity. The full sum appears explicitly in wishpool_target_prop.",
+      "hypotheses": "The completeness equation is required together with branchwise preservation. The existence of one such representation suffices for a channel to be IO.",
+      "nonvacuity": "The singleton family containing the identity is complete and preserves all diagonal matrices.",
+      "quantifiers": "The finite basis is fixed and the theorem ranges over every m and every family of d-by-d complex Kraus matrices indexed by Fin m.",
+      "scope_and_credit": "The channel formula is the IO Kraus representation following Eq. (3). Completeness spells out the trace-preserving channel requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive branch of trace zero the matrix is zero, which already satisfies the diagonality condition.",
+      "clause": "kraus-branch-diagonality",
+      "conclusion": "The unnormalized branch is diagonal exactly when its normalization is diagonal whenever the normalization is defined.",
+      "definitions": "Complex-linear Kraus sandwiches preserve the diagonal subspace exactly when they preserve diagonality on the diagonal density matrices, since the diagonal basis projections span that subspace.",
+      "dependencies": "Matrix.IsDiag expresses the fixed-basis condition. The bridge to Eq. (3) uses linearity, the basis projections and positivity of Kraus sandwiches.",
+      "hypotheses": "In the source the normalized branch of any incoherent state must be incoherent. A positive output with nonzero trace is normalized by division by that trace.",
+      "nonvacuity": "The identity branch satisfies the condition on every diagonal input, including each basis projection.",
+      "quantifiers": "Every individual index and every diagonal input must satisfy the branch condition. Lean tests arbitrary complex diagonal matrices.",
+      "scope_and_credit": "This corresponds to the per-Kraus IO condition after Eq. (3), which the authors state for every incoherent density operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed when the channel preserves the input fraction. The formula compares the full output and the input at one common dimension.",
+      "clause": "universal-output-comparison",
+      "conclusion": "Universal monotonicity asserts that the output fraction is at most the input fraction. This fixes the positive proposition underlying the first conjecture of Section V.",
+      "definitions": "The argument on the left is the full output state, formed by summing all Kraus sandwiches. The fraction on the right is computed at the input state.",
+      "dependencies": "This comparison uses exactly IsDensity, IsIncoherentOperation and coherenceFraction from the frozen Target.lean.",
+      "hypotheses": "The two Lean implications require an input density matrix and an admissible incoherent Kraus family.",
+      "nonvacuity": "For example, the identity channel with a density matrix satisfies both antecedents and gives equality.",
+      "quantifiers": "The target applies to all dimensions, all admissible input states and all admissible finite Kraus representations on the same space.",
+      "scope_and_credit": "Yao, Li, and Sun proposed failure under general IO in the first open-question paragraph of Section V. The frozen target is the universal nonincrease being tested.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equality case, including the identity channel, still satisfies the universal comparison at that input.",
+      "clause": "strict-witness-direction",
+      "conclusion": "Negating the real inequality gives a strict increase. The weak comparison mentioned in the subsequent numerical-search discussion includes equality.",
+      "definitions": "Both sides are real coherence fractions of density matrices in the same fixed computational basis.",
+      "dependencies": "The strict direction uses the real order on the frozen formula. The fixed upstream result provides a witness-based negation without entering the target definition.",
+      "hypotheses": "A proposed witness must satisfy both frozen antecedents. The source conjecture concerns general incoherent operations.",
+      "nonvacuity": "The independently supplied TrureTuring theorem uses d = 4 and two Kraus operators and gives strict separation with the certified bounds 99/200 and 1/2.",
+      "quantifiers": "To refute the universal proposition it suffices to exhibit one positive dimension, one admissible input and one admissible finite Kraus family.",
+      "scope_and_credit": "The original authors conjecture failure in Section V. The later fixed TrureTuring declaration proves the negation of the corresponding Lean claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd4d77e276b04fedddb3be2704d139a97a48136988b737d2758c218da26b19c3",
+  "repository": "lean4human/L4H-20261209-181352-F094-YaoLiSunCoherenceFractionIOMonotonicity",
+  "reviewer_operation": "site-review-_pgsZsMUit_LHBkYTamIvfe0QgA9ST-039zrtBB49S0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the complete first conjecture in Section V and the definitions in Section II. The exact excerpts account for the density hypotheses, the maximally coherent optimization, Kraus completeness, branchwise preservation and the universally quantified full-output inequality. The requested negation needs a strict increase. The other question in Section V and Eq. (29) have separate scopes and add no hypothesis or conclusion to this target.",
+  "source_digest": "fb28a8a57fd72f895097e06723b71fea224f5cc48cf27870a538a4ffdf97ad9b",
+  "target_id": "proposition"
+}
