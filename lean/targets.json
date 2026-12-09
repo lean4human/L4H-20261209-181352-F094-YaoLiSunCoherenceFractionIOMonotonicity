@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181352-F094-YaoLiSunCoherenceFractionIOMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the quantum coherence fraction nonincreasing under every incoherent operation? Prove or disprove the following assertion. For every positive integer $d$, every density matrix $\\rho$ on $\\mathbb{C}^d$, and every incoherent operation $\\Phi$ on the same space,\n$$\nC_{\\mathcal F}(\\Phi(\\rho))\\le C_{\\mathcal F}(\\rho).\n$$\nYao, Li, and Sun conjectured that this universal inequality can fail. A counterexample must have $C_{\\mathcal F}(\\Phi(\\rho))>C_{\\mathcal F}(\\rho)$.",
+          "title": "Yao–Li–Sun conjecture on nonmonotonicity of the quantum coherence fraction",
+          "value": "The question tests whether a deterministic free operation can improve a state’s maximum overlap with a maximally coherent state."
+        },
+        "zh": {
+          "statement": "量子相干分数在任意非相干操作下都不增加吗？请证明或否证下述命题。对于任意正整数 $d$、$\\mathbb{C}^d$ 上的任意密度矩阵 $\\rho$，以及作用在同一空间上的任意非相干操作 $\\Phi$，均有\n$$\nC_{\\mathcal F}(\\Phi(\\rho))\\le C_{\\mathcal F}(\\rho).\n$$\nYao、Li 与 Sun 猜测这一全称不等式可能不成立。反例须满足 $C_{\\mathcal F}(\\Phi(\\rho))>C_{\\mathcal F}(\\rho)$。",
+          "title": "Yao–Li–Sun 关于量子相干分数非单调性的猜想",
+          "value": "该问题检验确定性的自由操作能否提高输入态与最大相干态的最大重叠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yao Yao",
+          "Dong Li",
+          "C. P. Sun"
+        ],
+        "locator": "arXiv:1906.09789v1, § V, Discussion and Conclusion, p. 6, paragraph beginning “There still exist some interesting open questions”, first conjecture. See § II, p. 2, Eq. (3), the Kraus condition immediately below it, and Eq. (6).",
+        "path": "README.md",
+        "prior_credit": "Yao, Li, and Sun conjecture a failure of monotonicity in § V. The TrureTuring team formalized a refutation of universal monotonicity using a four-dimensional density matrix and an incoherent channel with two diagonal Kraus operators.",
+        "revision": "11a865ea8450aeada6eb3b0d762fec8b644026ff",
+        "sha256": "fb28a8a57fd72f895097e06723b71fea224f5cc48cf27870a538a4ffdf97ad9b"
+      },
+      "state": "preparing",
+      "target_digest": "811c2f87f8d27d7ae7c701700c532f9828c0c0dba56435acefed701e6fdb9c5f"
+    }
+  }
 }
